@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8" />
@@ -36,6 +36,10 @@
 <header id="header-container">
 <div id="header">
 <a href="/" id="logo">Курсы</a>
+<button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+<span class="nav-flower" aria-hidden="true"><span class="nav-bars"></span></span>
+<span class="nav-label">Меню</span>
+</button>
 <nav id="main-nav" aria-label="Основное меню">
 <a href="#about">Фотография</a>
 <a href="#services">О курсах</a>
@@ -54,7 +58,7 @@
 
 <!-- Первый экран -->
 <section class="hero" id="about">
-<h1>Обучение фотосъёмке:<span class="h1-sub">лучшие фото в ваших руках</span></h1>
+<h1>Обучение профессиональной фотосъёмке:<span class="h1-sub">лучшие фото в ваших руках</span></h1>
 <p>Увлекательные <strong>курсы фотографии</strong> для тех, кто начинает с нуля. Научим понимать камеру и свет, а не просто нажимать на кнопку.</p>
 <a class="btn" href="#order">Записаться на курс</a>
 </section>
@@ -62,8 +66,7 @@
 <!-- Работы учеников -->
 <section class="portfolio">
 <h2>Работы учеников</h2>
-<p>Кадры сделаны нашими учениками во время курсов и такого результата может добиться каждый.</p>
-<p>Нажмите на фото, чтобы открыть весь раздел.</p>
+<p>Все эти кадры сделаны нашими учениками во время курсов — такой результат реален для каждого. Нажмите на фото, чтобы открыть весь раздел.</p>
 <div class="gallery">
 <figure class="gallery-item" data-prefix="portrait" data-count="10" data-title="Портрет" tabindex="0" role="button" aria-label="Портрет: открыть 10 фото">
 <img src="portrait1.jpg" alt="Портретная фотография — работа ученика курса" width="600" height="600" loading="lazy" />
@@ -119,9 +122,7 @@
 <!-- Курсы и цены -->
 <section class="services" id="services">
 <h2>Курсы и цены</h2>
-<p>Выберите направление: от основ до репортажа. </p>
-<p>Для новичков отличным выбором будет курс «Основы фотографии» — это обучение <strong>фотосъёмке для начинающих</strong>, очень понятно, но не затянуто.</p> 
-<p>Сейчас на все курсы действует осенняя акция −20% до <time datetime="2026-11-30">30 ноября 2026</time>.</p>
+<p>Выберите направление: от основ до репортажа. Если вы новичок, начните с курса «Основы фотографии» — это <strong>фотосъёмка для начинающих</strong> без лишней теории. Сейчас на все курсы действует осенняя акция −20% до <time datetime="2026-11-30">30 ноября 2026</time>.</p>
 <ul class="services-list">
 <li>
 <h3>Основы фотографии</h3>
@@ -215,10 +216,10 @@
 
 <figure>
 <div class="video-wrap">
-<video controls preload="metadata" poster="lesson-poster.jpg">
-<source src="lesson.mp4" type="video/mp4" />
-<source src="lesson.webm" type="video/webm" />
-<p>Ваш браузер не поддерживает видео. <a href="lesson.mp4">Скачать видео</a>.</p>
+<video controls preload="metadata" poster="media/lesson-poster.jpg">
+<source src="media/lesson.mp4" type="video/mp4" />
+<source src="media/lesson.webm" type="video/webm" />
+<p>Ваш браузер не поддерживает видео. <a href="media/lesson.mp4">Скачать видео</a>.</p>
 </video>
 </div>
 <figcaption>Фрагмент пробного урока: как проходят занятия</figcaption>
@@ -226,9 +227,9 @@
 
 <figure class="audio-box">
 <audio controls preload="none">
-<source src="welcome.mp3" type="audio/mpeg" />
-<source src="welcome.ogg" type="audio/ogg" />
-<p>Ваш браузер не поддерживает аудио. <a href="welcome.mp3">Скачать запись</a>.</p>
+<source src="media/welcome.mp3" type="audio/mpeg" />
+<source src="media/welcome.ogg" type="audio/ogg" />
+<p>Ваш браузер не поддерживает аудио. <a href="media/welcome.mp3">Скачать запись</a>.</p>
 </audio>
 <figcaption>Послушайте, как преподаватель рассказывает о курсе</figcaption>
 </figure>
@@ -250,7 +251,7 @@
 <!-- Форма записи -->
 <section class="order" id="order">
 <h2>Записаться на пробный урок</h2>
-<form id="order-form" action="#" method="post">
+<form id="order-form" action="#" method="post" novalidate>
 <label>Имя
 <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required />
 </label>
@@ -283,11 +284,11 @@
 
 <h3>Каренина Анна Аркадьевна</h3>
 <p>Основы фотографии</p>
-<h3>Ларина Татьяна Дмитриевна</h3>
+<h3>Аникин Алексей Александрович</h3>
 <p>Пейзаж, натюрморт и макросъёмка</p>
 <h3>Безухов Пьер Кириллович</h3>
 <p>Репортаж и архитектурная съёмка</p>
-<h3>Граф Дракула</h3>
+<h3>Ларина Татьяна Дмитриевна</h3>
 <p>Портретная съёмка</p>
 
 <h2>Контакты</h2>
@@ -298,7 +299,7 @@
 </address>
 
 <h2>Быстрая заявка</h2>
-<form id="quick-form" action="#" method="post">
+<form id="quick-form" action="#" method="post" novalidate>
 <label>Телефон
 <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
 </label>
@@ -319,7 +320,7 @@
 <button type="button" class="promo-close" aria-label="Закрыть">×</button>
 <p class="promo-title" id="promo-title">−20% на все курсы</p>
 <p>Осенняя акция закончится через <span id="promo-left">несколько дней</span>. Оставьте номер — мы закрепим скидку и перезвоним.</p>
-<form id="promo-form" action="#" method="post">
+<form id="promo-form" action="#" method="post" novalidate>
 <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required />
 <button type="submit" class="btn">Закрепить скидку</button>
 </form>
@@ -337,8 +338,10 @@
 <script>(window.jQuery && jQuery.fn.mask) || document.write('<script src="js/jquery.maskedinput.min.js"><\/script>');</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <script>(window.jQuery && jQuery.fn.slick) || document.write('<script src="js/slick.min.js"><\/script>');</script>
+<script src="validation.js"></script>
 <script src="script.js"></script>
 <script src="plugins.js"></script>
 <script src="modules.js"></script>
+<script src="mobile-menu.js"></script>
 </body>
 </html>

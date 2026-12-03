@@ -994,3 +994,68 @@ body.promo-open { overflow: hidden; }
   transform: scale(1.1);
   filter: brightness(2.1) saturate(.9) drop-shadow(0 0 4px rgba(255, 225, 190, .75));
 }
+
+/* ================= Ошибки в формах ================= */
+.field-error { display: block; margin-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.35; color: #b3261e; }
+.field-error[hidden] { display: none; }
+form input.is-invalid { border-color: #b3261e !important; box-shadow: 0 0 0 3px rgba(179, 38, 30, .18) !important; }
+.form-message.is-error, .promo-msg.is-error { color: #b3261e; }
+
+/* ================= Мобильное меню: кнопка-цветок ================= */
+.nav-toggle { display: none; }
+
+@media (max-width: 767px) {
+  .nav-toggle {
+    position: relative; z-index: 2;
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: -12px; padding: 0 16px 0 0;
+    border: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--cream);
+    font-family: "Nunito", "Varela Round", ui-rounded, "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: .04em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* цветок: фото в круге, поверх — затемнение и три полоски */
+  .nav-flower {
+    position: relative; flex: 0 0 auto;
+    width: 50px; height: 50px; border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(25, 3, 8, .55) 0 34%, rgba(25, 3, 8, 0) 78%),
+      url("flower-menu.png") center / cover no-repeat;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 178, 122, .22), 0 4px 12px rgba(0, 0, 0, .5);
+    transition: transform .45s ease, box-shadow .3s;
+  }
+  .nav-toggle:hover .nav-flower { box-shadow: 0 0 0 5px rgba(214, 178, 122, .3), 0 4px 14px rgba(0, 0, 0, .55); }
+
+  .nav-bars, .nav-bars::before, .nav-bars::after {
+    position: absolute; left: 50%; width: 20px; height: 2px; margin-left: -10px;
+    border-radius: 2px; background: var(--cream);
+    box-shadow: 0 0 4px rgba(0, 0, 0, .75);
+    transition: transform .3s ease, background-color .3s, top .3s;
+  }
+  .nav-bars { top: 50%; margin-top: -1px; }
+  .nav-bars::before, .nav-bars::after { content: ""; margin-left: 0; left: 0; }
+  .nav-bars::before { top: -7px; }
+  .nav-bars::after  { top: 7px; }
+
+  /* открыто: цветок поворачивается, полоски становятся крестиком */
+  .nav-open .nav-flower { transform: rotate(90deg); }
+  .nav-open .nav-bars { background: transparent; box-shadow: none; }
+  .nav-open .nav-bars::before { top: 0; transform: rotate(45deg); }
+  .nav-open .nav-bars::after  { top: 0; transform: rotate(-45deg); }
+
+  /* меню: скрыто, раскрывается под кнопкой на всю ширину шапки */
+  #main-nav { display: none; flex: 1 1 100%; order: 3; flex-direction: column; gap: 4px; padding: 6px 0 4px; }
+  #header-container.nav-open #main-nav { display: flex; animation: nav-drop .3s ease both; }
+  #main-nav a { text-align: center; padding: 11px 16px; font-size: 18px; white-space: normal; background: rgba(255, 255, 255, .05); }
+  @keyframes nav-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-flower, .nav-bars, .nav-bars::before, .nav-bars::after { transition: none; }
+  #header-container.nav-open #main-nav { animation: none; }
+}
